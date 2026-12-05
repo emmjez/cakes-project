@@ -1,0 +1,83 @@
+
+### all cake list api
+GET http://127.0.0.1:8000/cakes/
+# Authorization: Basic user user
+
+
+### creating a cake
+POST http://127.0.0.1:8000/cakes/
+# Authorization: Basic admin admin
+# Authorization: Token <your_token>
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2Mzc5MTQ2LCJpYXQiOjE3OTYzNzg4NDYsImp0aSI6ImQzYTI3MGFjNmM1ODQyYTRiNTZhNmUxZDFlODI1OTIzIiwidXNlcl9pZCI6IjEifQ.BrlnJrRwl_PNjvTbMJ4FcTMkZ9Mww0dJbZBZ-j4n0HE
+Content-Type: multipart/form-data; boundary=abc
+
+--abc
+Content-Disposition: form-data; name="name"
+
+Chocolate Truffle Cake
+--abc
+Content-Disposition: form-data; name="description"
+
+Rich chocolate cake with a smooth truffle filling.
+--abc
+Content-Disposition: form-data; name="photo"; filename="chocolate-truffle.jpg"
+Content-Type: image/jpeg
+
+< ./image.jpg
+--abc
+Content-Disposition: form-data; name="category"
+
+1
+--abc
+Content-Disposition: form-data; name="shape"
+
+1
+--abc
+Content-Disposition: form-data; name="weight"
+
+1
+--abc
+Content-Disposition: form-data; name="price"
+
+1250
+--abc--
+
+
+### cake retrieve api
+GET http://127.0.0.1:8000/cakes/1/
+
+
+### updating a cake
+PATCH http://127.0.0.1:8000/cakes/1/
+Content-Type: multipart/form-data; boundary=abc
+
+--abc
+Content-Disposition: form-data; name="name"
+
+Chocolate Vancho Cake
+--abc--
+
+
+### cake delete api
+DELETE http://127.0.0.1:8000/cakes/1/
+
+
+### login api
+POST http://127.0.0.1:8000/login/
+Content-Type: application/json
+
+{
+    "username": "admin",
+    "password": "admin"
+}
+### register api
+POST http://127.0.0.1:8000/register/
+Content-Type: application/json
+
+{
+    "username": "jesuum934@mailinator.com",
+    "first_name": "jesmitha",
+    "role" : "User",
+    "password": "jes123"
+
+}
